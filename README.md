@@ -34,7 +34,7 @@ Node 22 or newer.
 ## SEO and AI-engine files
 
 Built into `dist/`:
-`/sitemap-index.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/index.md`.
+`/sitemap-index.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/index.md`, `/og.png`.
 Structured data is one JSON-LD `@graph` (ProfilePage, Person, Organizations, WebSite, SoftwareApplications, ItemList).
 
 ## Docs

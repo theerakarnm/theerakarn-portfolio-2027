@@ -13,7 +13,7 @@ Thai first, English second, "print shop" visual language.
 
 - `design-export/` is read-only reference. Never edit it.
 - Never touch `.env`, CI config or deployment settings.
-- Dependencies allowed: `astro`, `@astrojs/sitemap`, `gsap` (`zod` comes from `astro/zod`).
+- Dependencies allowed: `astro`, `@astrojs/sitemap`, `gsap`, `satori`, `@resvg/resvg-js` (OG image and icons) (`zod` comes from `astro/zod`).
   Anything else needs the owner's approval first.
 - No React, Tailwind or UI library. Eukron components are plain `.astro` with scoped CSS.
 - Every visible string comes from `src/data/content.json`, validated by the Zod schema in `src/data/schema.ts`.
@@ -23,7 +23,7 @@ Thai first, English second, "print shop" visual language.
 - Never publish hospital names, patient data, claim amounts or phone numbers.
 - No `AggregateRating` or `Review` JSON-LD, ever.
 - Eukron is a founder project, never an `Organization`.
-- Cellar and Cairn have no URL: render without links.
+- Items with a null url in content.json (Gooroo, YNW) render without links.
 - Out of scope: extra pages, blog, CMS, analytics, cookie banner, dark mode, i18n routing, `<nav>`.
 - Never use the em dash. Use "-".
 
