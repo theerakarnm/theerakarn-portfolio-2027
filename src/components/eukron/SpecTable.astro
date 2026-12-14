@@ -1,0 +1,13 @@
+---
+interface Props { headers: [string, string, string] }
+const { headers } = Astro.props;
+---
+<div class="tbl" data-spec-table>
+  <div class="head" aria-hidden="true">{headers.map((h) => <span>{h}</span>)}</div>
+  <slot />
+</div>
+<style>
+  .tbl { border-top: 2px solid var(--ink-black); }
+  .head { display: grid; grid-template-columns: minmax(52px, 9rem) minmax(0, 1fr) auto; gap: 16px; padding: 10px 0; border-bottom: 1.5px solid var(--ink-black); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  @media (max-width: 759.98px) { .head { display: none; } }
+</style>

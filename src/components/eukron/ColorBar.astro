@@ -1,0 +1,14 @@
+---
+interface Props { height?: number }
+const { height = 18 } = Astro.props;
+const dots = (c: string, r: number) => `background-image:radial-gradient(circle,${c} 0 ${r}px,transparent ${r + 0.3}px);background-size:5px 5px`;
+const K = "var(--ink-black)", B = "var(--ink-blue)", O = "var(--ink-orange)";
+const cells = [`background:${K}`, `background:${B}`, `background:${O}`, "overprint", dots(K, 0.5), dots(K, 0.9), dots(K, 1.3), dots(K, 1.7), dots(K, 2.1), dots(K, 2.6), dots(B, 1), dots(B, 2), dots(O, 1), dots(O, 2)];
+---
+<div class="bar" aria-hidden="true" style={`height:${height}px`}>
+  {cells.map((c) => c === "overprint" ? <div style={`background:${B}`}><div class="ov"></div></div> : <div style={c}></div>)}
+</div>
+<style>
+  .bar { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); border: 1px solid var(--ink-black); }
+  .ov { width: 100%; height: 100%; background: var(--ink-orange); mix-blend-mode: multiply; }
+</style>

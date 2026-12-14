@@ -1,0 +1,6 @@
+---
+interface Props { ink?: string; dot?: number; pitch?: number; round?: boolean; width?: number | string; height?: number | string; blend?: boolean; background?: string; style?: string }
+const { ink = "var(--ink-blue)", dot = 2.6, pitch = 9, round = false, width = 200, height = 200, blend = true, background, style = "" } = Astro.props;
+const px = (v: number | string) => (typeof v === "number" ? `${v}px` : v);
+---
+<div class="ht" aria-hidden="true" style={`width:${px(width)};height:${px(height)};border-radius:${round ? "50%" : 0};mix-blend-mode:${blend ? "multiply" : "normal"};${background ? `background-color:${background};` : ""}background-image:radial-gradient(circle,${ink} 0 ${dot}px,transparent ${dot + 0.4}px);background-size:${pitch}px ${pitch}px;${style}"></div>

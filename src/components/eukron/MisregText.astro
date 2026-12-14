@@ -1,0 +1,18 @@
+---
+// Three misregistered plates. DOM shape is read by the motion script: plates are div[aria-hidden], key plate is <p>.
+interface Props { offset?: number; keyline?: boolean; plates?: string[]; style?: string; as?: string }
+const { offset = 2, keyline = false, plates = ["blue", "orange", "black"], style = "", as: Tag = "p" } = Astro.props;
+const has = (p: string) => plates.includes(p);
+---
+<div class="mis" style={style}>
+  {keyline && <div class="layer keyline" aria-hidden="true"><slot /></div>}
+  {has("blue") && <div class="layer" aria-hidden="true" style={`color:var(--ink-blue);transform:translate(${-offset}px,${offset / 2}px)`}><slot /></div>}
+  {has("orange") && <div class="layer" aria-hidden="true" style={`color:var(--ink-orange);transform:translate(${offset}px,${-offset * 0.75}px)`}><slot /></div>}
+  <Tag class="key" style={`color:${has("black") ? "var(--ink-black)" : "transparent"}`}><slot /></Tag>
+</div>
+<style>
+  .mis { position: relative; font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 75, "opsz" 96; letter-spacing: -0.045em; line-height: 0.8; white-space: nowrap; }
+  .layer { position: absolute; inset: 0; mix-blend-mode: multiply; }
+  .keyline { color: transparent; -webkit-text-stroke: 1.5px var(--ink-black); mix-blend-mode: normal; }
+  .key { position: relative; margin: 0; font: inherit; mix-blend-mode: multiply; }
+</style>

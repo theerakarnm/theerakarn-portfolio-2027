@@ -1,0 +1,15 @@
+---
+interface Props { size?: number; color?: string; weight?: number }
+const { size = 44, color = "var(--ink-black)", weight = 1.5 } = Astro.props;
+const mid = size / 2 - weight / 2;
+const inset = (size * 9) / 44;
+---
+<div class="reg" aria-hidden="true" style={`--s:${size}px;--c:${color};--w:${weight}px;--mid:${mid}px;--in:${inset}px`}>
+  <div class="h"></div><div class="v"></div><div class="o"></div>
+</div>
+<style>
+  .reg { position: relative; width: var(--s); height: var(--s); flex: none; }
+  .h { position: absolute; left: 0; right: 0; top: var(--mid); height: var(--w); background: var(--c); }
+  .v { position: absolute; top: 0; bottom: 0; left: var(--mid); width: var(--w); background: var(--c); }
+  .o { position: absolute; inset: var(--in); border: var(--w) solid var(--c); border-radius: 50%; }
+</style>
