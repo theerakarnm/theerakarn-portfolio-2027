@@ -122,3 +122,25 @@ export const demoSchemas = {
 };
 
 export type Content = z.infer<typeof contentSchema>;
+
+const sheet = z.object({ tl: z.string(), tr: z.string(), bl: z.string(), br: z.string() }).strict();
+export const chromeSchema = z
+  .object({
+    note: z.string(),
+    hero: z.object({ sheet, plate: z.string(), gripper: z.string(), nowrap: z.array(z.string()) }).strict(),
+    about: z.object({ before: z.string(), study: z.string() }).strict(),
+    munmuang: z.object({ sheet, chat: z.string(), slot: z.string(), filesHead: z.tuple([z.string(), z.string()]) }).strict(),
+    tenerie: z.object({ sheet, listening: z.string(), target: z.string() }).strict(),
+    audimed: z.object({ productOf: z.string(), plate: z.string(), chip: z.string(), bars: z.tuple([z.number(), z.number(), z.number()]) }).strict(),
+    services: z.object({ headers: z.tuple([z.string(), z.string(), z.string()]) }).strict(),
+    otherWork: z.object({ headers: z.tuple([z.string(), z.string(), z.string(), z.string()]) }).strict(),
+    colophon: z
+      .object({
+        title: z.object({ th: z.string(), en: z.string() }).strict(),
+        gripper: z.string(),
+        dt: z.object({ publisher: z.string(), typefaces: z.string(), inks: z.string(), stock: z.string() }).strict(),
+      })
+      .strict(),
+  })
+  .strict();
+export type Chrome = z.infer<typeof chromeSchema>;

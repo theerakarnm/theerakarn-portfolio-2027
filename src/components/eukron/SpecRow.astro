@@ -23,6 +23,6 @@ const { num, th, en, plate, roller = true, numColor = "var(--ink-blue)" } = Astr
   .ink { position: absolute; top: 0; bottom: 0; right: 0; width: clamp(26px, 3.4vw, 54px); border-left: 3px solid var(--ink-orange); background-color: var(--ink-black); background-image: radial-gradient(circle, var(--paper) 0 1.2px, transparent 1.5px); background-size: 6px 6px; visibility: hidden; }
   /* Below 760px the row stacks: number, text, plate. */
   @media (max-width: 759.98px) {
-    .grid { grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; padding: 20px 0; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
   }
 </style>
