@@ -118,9 +118,9 @@
     "items": [
       { "num": "01", "name": "Buddy Glasses", "th": "เว็บไซต์ร้านแว่นตา 4 สาขาในกรุงเทพฯ", "url": "https://buddy-glasses.com", "linkText": "buddy-glasses.com" },
       { "num": "02", "name": "FridayMerch", "th": "เว็บดรอปสินค้าแบบโต้ตอบได้ของ tia51 พร้อมนับถอยหลัง", "url": "https://www.fridaymerch.store", "linkText": "fridaymerch.store" },
-      { "num": "03", "name": "Cellar", "th": "โอเพนซอร์ส สำรอง Postgres ที่โฮสต์เองไปเก็บบน Cloudflare R2 ยังเป็นช่วงแรก API อาจเปลี่ยน", "url": null, "linkText": "GITHUB - OPEN SOURCE", "todo": "GitHub owner was masked in the brief; add the real repo URL." },
+      { "num": "03", "name": "Cellar", "th": "โอเพนซอร์ส สำรอง Postgres ที่โฮสต์เองไปเก็บบน Cloudflare R2 ยังเป็นช่วงแรก API อาจเปลี่ยน", "url": "https://github.com/theerakarnm/Cellar", "linkText": "GITHUB - OPEN SOURCE" },
       { "num": "04", "name": "thaiwrap", "th": "โอเพนซอร์ส ตัดบรรทัดภาษาไทยตามขอบคำ ไม่ให้สระหรือวรรณยุกต์ขึ้นต้นบรรทัด แกน Rust สำหรับ Node และ Bun รุ่น v0.x", "url": "https://thaiwrap.eukron.com", "linkText": "thaiwrap.eukron.com" },
-      { "num": "05", "name": "Cairn", "th": "บอร์ดอ่านอย่างเดียวที่รวมทุกโปรเจกต์ไว้ที่เดียว เจ้าของอ่าน เอเจนต์เขียน", "url": null, "linkText": "GITHUB", "todo": "GitHub owner was masked in the brief; add the real repo URL." },
+      { "num": "05", "name": "Cairn", "th": "บอร์ดอ่านอย่างเดียวที่รวมทุกโปรเจกต์ไว้ที่เดียว เจ้าของอ่าน เอเจนต์เขียน", "url": "https://github.com/theerakarnm/cairn", "linkText": "GITHUB" },
       { "num": "06", "name": "JotList", "th": "เว็บแอปจดงานภาษาไทย ทำเป็นเดโมสาธารณะ", "url": "https://jotlist.eukron.com", "linkText": "jotlist.eukron.com" },
       { "num": "07", "name": "EasyPrint", "th": "ระบบรับซ่อมและเคลมเครื่องพิมพ์ ลูกค้าเช็กสถานะงานใน LINE", "url": "https://easyprinterthailand.com", "linkText": "easyprinterthailand.com" },
       { "num": "08", "name": "Gooroo", "th": "ระบบรับจำนำและผ่อนชำระ ลูกค้าอ่านสัญญาใน LINE", "url": null, "linkText": "ไม่มีลิงก์สาธารณะ / NO PUBLIC URL" },
