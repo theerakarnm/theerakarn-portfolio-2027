@@ -12,7 +12,7 @@ const content = JSON.parse(readFileSync(new URL("../src/data/content.json", impo
 const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
 
 test("crawl and AI files exist", () => {
-  for (const f of ["llms.txt", "llms-full.txt", "index.md", "sitemap-index.xml", "robots.txt", "favicon.svg"]) {
+  for (const f of ["llms.txt", "llms-full.txt", "index.md", "sitemap-index.xml", "robots.txt", "favicon.svg", "og.png", "favicon.ico", "apple-touch-icon.png"]) {
     assert.ok(existsSync(join(dist, f)), `${f} missing`);
   }
 });
@@ -90,11 +90,19 @@ test("index.md carries every content string of the page", () => {
   for (const s of strings) assert.ok(md.includes(s), `index.md misses: ${s}`);
 });
 
-test("missing links are not invented", () => {
-  for (const name of ["Cellar", "Cairn"]) {
+test("items without a URL in content.json are not linked", () => {
+  for (const { name } of content.otherWork.items.filter((i) => !i.url)) {
     const row = html.match(new RegExp(`<span[^>]*>${name}</span>.*?</li>`, "s"))[0];
     assert.doesNotMatch(row, /<a /, `${name} must not be linked`);
   }
+});
+
+test("social card: 1200x630 PNG and large Twitter card", () => {
+  const png = readFileSync(join(dist, "og.png"));
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /property="og:image" content="https:\/\/theerakarnm\.dev\/og\.png"/);
 });
 
 test("forbidden content never ships", () => {
