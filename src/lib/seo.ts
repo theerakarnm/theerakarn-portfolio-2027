@@ -24,6 +24,8 @@ export const seo = {
   title,
   description,
   url: abs("/"),
+  image: abs("/og.png"),
+  imageAlt: `${hero.name.en} - ${about.title.en}`,
   siteName: hero.name.en,
   firstName,
   lastName: rest.join(" "),

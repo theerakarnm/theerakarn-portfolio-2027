@@ -12,6 +12,8 @@ import JsonLd from "./JsonLd.astro";
 <link rel="canonical" href={seo.url} />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="alternate" type="text/markdown" href="/index.md" />
 <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
@@ -26,7 +28,13 @@ import JsonLd from "./JsonLd.astro";
 <meta property="og:url" content={seo.url} />
 <meta property="profile:first_name" content={seo.firstName} />
 <meta property="profile:last_name" content={seo.lastName} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={seo.image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={seo.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={seo.image} />
+<meta name="twitter:image:alt" content={seo.imageAlt} />
 <meta name="twitter:title" content={seo.title} />
 <meta name="twitter:description" content={seo.description} />
 <JsonLd />
