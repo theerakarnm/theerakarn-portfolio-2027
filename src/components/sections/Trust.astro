@@ -1,0 +1,69 @@
+---
+import SectionHead from "./SectionHead.astro";
+import InkLink from "../eukron/InkLink.astro";
+import { content } from "../../data/content";
+
+const { trust } = content;
+const ROWS = 11; // wheel holds 0-9 and a second 0; data-i is the row it stops on
+const digits = Array.from({ length: ROWS }, (_, i) => i % 10);
+type Part = { kind: "wheel"; stop: number } | { kind: "text"; text: string; accent: boolean };
+const parts = (value: string): Part[] =>
+  [...value].map((ch) => (/\d/.test(ch) ? { kind: "wheel", stop: ch === "0" ? 10 : Number(ch) } : { kind: "text", text: ch, accent: ch === "+" }));
+---
+<section data-m="trust" aria-labelledby="h-trust">
+  <div class="wrap">
+    <SectionHead id="h-trust" title={trust.title} label={trust.label} />
+    <div class="counters">
+      {trust.counters.map((c, n) => (
+        <div class:list={["cell", { tc: n > 0 }]}>
+          <span class="lab">{c.label}</span>
+          <p class="num">
+            <span class="sr">{c.value}{c.outOf ? ` / ${c.outOf}` : ""}</span>
+            <span class="digits" aria-hidden="true">
+              {parts(c.value).map((pt) =>
+                pt.kind === "wheel" ? (
+                  <span class="odo-w"><span data-m="odo" data-i={pt.stop} class="odo" style={`transform:translateY(${(-100 * pt.stop / ROWS).toFixed(4)}%)`}>{digits.map((x) => <span>{x}</span>)}</span></span>
+                ) : (
+                  <span style={pt.accent ? "color:var(--ink-orange)" : undefined}>{pt.text}</span>
+                ),
+              )}
+            </span>
+            {c.outOf && <span class="of" aria-hidden="true">/{c.outOf}</span>}
+          </p>
+          {c.outOf && (
+            <div class="meter" aria-hidden="true">
+              <div class="boxes">{Array.from({ length: c.outOf }, () => <span></span>)}</div>
+              <div data-m="meter" class="boxes fill">{Array.from({ length: c.outOf }, () => <span></span>)}</div>
+            </div>
+          )}
+          <span class="txt"><span class="th">{c.th}</span><span class="en" lang="en">{c.en}</span></span>
+          {c.proof && <div><InkLink href={c.proof.url} mono size="13px" underline="var(--ink-blue)">{c.proof.label}</InkLink></div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 112px 6vw; border-top: 2px solid var(--ink-black); }
+  .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  .counters { display: flex; flex-wrap: wrap; border-top: 2px solid var(--ink-black); border-bottom: 2px solid var(--ink-black); }
+  .cell { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 32px; box-sizing: border-box; }
+  .cell:first-child { padding-left: 0; padding-right: 28px; }
+  .tc { border-left: 1.5px solid var(--ink-black); }
+  .lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  .num { margin: 0; font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 75, "opsz" 96; font-size: clamp(88px, 10vw, 168px); line-height: 1; letter-spacing: -0.03em; display: flex; align-items: flex-start; position: relative; }
+  .digits { display: flex; }
+  .of { font-size: 0.3em; line-height: 1.4; margin-left: 10px; font-variation-settings: "wdth" 100; letter-spacing: 0; }
+  .odo-w { display: inline-block; height: 1em; overflow: hidden; }
+  .odo { display: flex; flex-direction: column; }
+  .odo > span { display: block; height: 1em; line-height: 1em; }
+  .meter { position: relative; width: 146px; height: 22px; }
+  .boxes { position: absolute; inset: 0; display: flex; gap: 9px; }
+  .boxes span { width: 22px; height: 22px; box-sizing: border-box; border: 1.5px solid var(--ink-black); display: block; }
+  .fill { clip-path: inset(0 3% 0 0); }
+  .fill span { background: var(--ink-orange); border: 0; }
+  .txt { display: flex; flex-direction: column; gap: 4px; }
+  .th { font-size: 17px; font-weight: 600; line-height: 1.5; }
+  .en { font-family: var(--font-mono); font-size: 13px; }
+  @media (max-width: 759px) { .tc { border-left: 0; border-top: 1.5px solid var(--ink-black); padding-left: 0; } }
+</style>

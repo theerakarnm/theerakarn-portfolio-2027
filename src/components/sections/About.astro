@@ -1,0 +1,98 @@
+---
+import SectionHead from "./SectionHead.astro";
+import PlateChip from "../eukron/PlateChip.astro";
+import MonoLabel from "../eukron/MonoLabel.astro";
+import { content, chrome } from "../../data/content";
+import { splitNowrap } from "../../lib/nowrap";
+
+const { about } = content;
+const INK = { black: "var(--ink-black)", blue: "var(--ink-blue)", orange: "var(--ink-orange)" } as const;
+// Keep the month and year together: "ก.ค. 2025" must not break across lines.
+const dateTh = (t: string) => splitNowrap(t, [t.split(" - ")[0]]);
+// "Itone (part of Accenture)": the parenthetical is set in regular weight.
+const orgParts = (o: string) => {
+  const m = o.match(/^(.*?)\s*(\(.*\))$/);
+  return m ? { main: m[1], note: m[2] } : { main: o, note: "" };
+};
+---
+<section aria-labelledby="h-person">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="bigreg" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="hl"></span><span class="vl"></span></div>
+  <span class="cm tl" aria-hidden="true"></span><span class="cm tr" aria-hidden="true"></span>
+  <span class="cm bl" aria-hidden="true"></span><span class="cm br" aria-hidden="true"></span>
+  <div class="wrap">
+    <SectionHead id="h-person" title={about.title} label={about.label} />
+    <div class="cos">
+      {about.founded.map((f) => (
+        <div data-m="co" class="co">
+          <div class="nm">
+            <PlateChip ink={INK[f.ink]}>{f.chip}</PlateChip>
+            <p class="big">{f.name}</p>
+          </div>
+          <div class="role"><span class="th">{f.role.th}</span><span class="en" lang="en">{f.role.en}</span></div>
+          <div class="dates">
+            {dateTh(f.dates.th).map((s) => (s.nw ? <span class="nw">{s.text}</span> : s.text))}<br />{f.dates.en}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="two">
+      <div class="before">
+        <MonoLabel size={11}>{chrome.about.before}</MonoLabel>
+        <div class="list">
+          {about.before.map((b) => {
+            const o = orgParts(b.org);
+            return (
+              <div class="job">
+                <span class="org">{o.main}{o.note && <>{" "}<span class="note">{o.note}</span></>}</span>
+                <span class="r" lang="en">{b.role}</span>
+                <span class="d">{b.dates}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div class="study">
+        <MonoLabel size={11}>{chrome.about.study}</MonoLabel>
+        <div class="box"><span class="u">{about.study.th}</span><span class="deg" lang="en">{about.study.en}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { overflow: hidden; padding: 120px 6vw 112px; border-top: 2px solid var(--ink-black); }
+  .dots { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, rgba(0,120,191,0.28) 0, rgba(0,120,191,0.28) 1px, transparent 1.4px); background-size: 24px 24px; background-position: 12px 12px; mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 35%, #000 80%); }
+  .bigreg { position: absolute; right: -240px; top: 50%; width: 620px; height: 620px; margin-top: -310px; border-radius: 50%; border: 1.5px solid rgba(0,120,191,0.16); pointer-events: none; }
+  .bigreg span { position: absolute; }
+  .r1 { inset: 90px; border-radius: 50%; border: 1.5px solid rgba(0,120,191,0.12); }
+  .r2 { inset: 200px; border-radius: 50%; background: rgba(0,120,191,0.06); }
+  .hl { left: -60px; right: -60px; top: 50%; border-top: 1.5px solid rgba(0,120,191,0.16); }
+  .vl { top: -60px; bottom: -60px; left: 50%; border-left: 1.5px solid rgba(0,120,191,0.16); }
+  .cm { position: absolute; width: 22px; height: 22px; }
+  .tl { top: 28px; left: max(6vw, 50% - 660px); border-top: 1.5px solid var(--ink-black); border-left: 1.5px solid var(--ink-black); }
+  .tr { top: 28px; right: max(6vw, 50% - 660px); border-top: 1.5px solid var(--ink-black); border-right: 1.5px solid var(--ink-black); }
+  .bl { bottom: 28px; left: max(6vw, 50% - 660px); border-bottom: 1.5px solid var(--ink-black); border-left: 1.5px solid var(--ink-black); }
+  .br { bottom: 28px; right: max(6vw, 50% - 660px); border-bottom: 1.5px solid var(--ink-black); border-right: 1.5px solid var(--ink-black); }
+  .wrap { position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+  .cos { border-top: 2px solid var(--ink-black); }
+  .co { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: flex-end; padding: 28px 0; border-bottom: 1.5px solid var(--ink-black); }
+  .nm { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .big { margin: 0; font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 75, "opsz" 96; font-size: clamp(46px, 6vw, 100px); line-height: 0.9; letter-spacing: -0.035em; }
+  .role { flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; }
+  .role .th { font-weight: 600; font-size: clamp(18px, 1.6vw, 24px); }
+  .role .en { font-family: var(--font-mono); font-size: 13px; }
+  .dates { flex: 0 1 230px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+  .two { display: flex; flex-wrap: wrap; gap: 40px 5vw; }
+  .before { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .study { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .list { border-top: 2px solid var(--ink-black); }
+  .job { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1.5px solid var(--ink-black); }
+  .org { flex: 1 1 220px; font-weight: 700; font-size: 18px; }
+  .note { font-weight: 400; }
+  .r { flex: 1 1 240px; font-size: 16px; }
+  .d { flex: 0 0 auto; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+  .box { border-top: 2px solid var(--ink-black); border-bottom: 1.5px solid var(--ink-black); padding: 16px 0; display: flex; flex-direction: column; gap: 4px; }
+  .u { font-weight: 700; font-size: 18px; }
+  .deg { font-size: 16px; }
+  @media (max-width: 759px) { .bigreg { display: none; } }
+</style>

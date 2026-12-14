@@ -1,0 +1,14 @@
+---
+import Bilingual from "../eukron/Bilingual.astro";
+import MonoLabel from "../eukron/MonoLabel.astro";
+interface Props { id: string; title: { th: string; en: string }; label: string }
+const { id, title, label } = Astro.props;
+---
+<div class="head">
+  <h2 id={id}><Bilingual th={title.th} en={title.en} size="title" /></h2>
+  <MonoLabel size={12}>{label}</MonoLabel>
+</div>
+<style>
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
+  h2 { margin: 0; font-weight: inherit; }
+</style>
