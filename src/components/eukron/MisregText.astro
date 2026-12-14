@@ -1,10 +1,10 @@
 ---
 // Three misregistered plates. DOM shape is read by the motion script: plates are div[aria-hidden], key plate is <p>.
-interface Props { offset?: number; keyline?: boolean; plates?: string[]; style?: string; as?: string }
-const { offset = 2, keyline = false, plates = ["blue", "orange", "black"], style = "", as: Tag = "p" } = Astro.props;
+interface Props { offset?: number; keyline?: boolean; plates?: string[]; style?: string; as?: string; lang?: string }
+const { offset = 2, keyline = false, plates = ["blue", "orange", "black"], style = "", as: Tag = "p", lang } = Astro.props;
 const has = (p: string) => plates.includes(p);
 ---
-<div class="mis" style={style}>
+<div class="mis" style={style} lang={lang}>
   {keyline && <div class="layer keyline" aria-hidden="true"><slot /></div>}
   {has("blue") && <div class="layer" aria-hidden="true" style={`color:var(--ink-blue);transform:translate(${-offset}px,${offset / 2}px)`}><slot /></div>}
   {has("orange") && <div class="layer" aria-hidden="true" style={`color:var(--ink-orange);transform:translate(${offset}px,${-offset * 0.75}px)`}><slot /></div>}
