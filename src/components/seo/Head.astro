@@ -1,5 +1,6 @@
 ---
 import bricolage from "../../assets/fonts/bricolage-grotesque-variable.woff2?url";
+import plexMono from "../../assets/fonts/ibm-plex-mono-400.woff2?url";
 import notoThai from "../../assets/fonts/noto-sans-thai-variable.woff2?url";
 import { seo } from "../../lib/seo";
 import JsonLd from "./JsonLd.astro";
@@ -13,6 +14,7 @@ import JsonLd from "./JsonLd.astro";
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="text/markdown" href="/index.md" />
 <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={notoThai} as="font" type="font/woff2" crossorigin />
 
 <meta property="og:type" content="profile" />
