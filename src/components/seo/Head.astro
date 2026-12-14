@@ -1,0 +1,30 @@
+---
+import bricolage from "../../assets/fonts/bricolage-grotesque-variable.woff2?url";
+import notoThai from "../../assets/fonts/noto-sans-thai-variable.woff2?url";
+import { seo } from "../../lib/seo";
+import JsonLd from "./JsonLd.astro";
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<link rel="canonical" href={seo.url} />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="text/markdown" href="/index.md" />
+<link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={notoThai} as="font" type="font/woff2" crossorigin />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={seo.siteName} />
+<meta property="og:locale" content="th_TH" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:url" content={seo.url} />
+<meta property="profile:first_name" content={seo.firstName} />
+<meta property="profile:last_name" content={seo.lastName} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={seo.title} />
+<meta name="twitter:description" content={seo.description} />
+<JsonLd />

@@ -134,6 +134,7 @@ export const chromeSchema = z
     audimed: z.object({ productOf: z.string(), plate: z.string(), chip: z.string(), bars: z.tuple([z.number(), z.number(), z.number()]) }).strict(),
     services: z.object({ headers: z.tuple([z.string(), z.string(), z.string()]) }).strict(),
     otherWork: z.object({ headers: z.tuple([z.string(), z.string(), z.string(), z.string()]) }).strict(),
+    facts: z.object({ label: z.string(), name: z.string(), base: z.string(), founder: z.string(), builds: z.string(), contact: z.string() }).strict(),
     colophon: z
       .object({
         title: z.object({ th: z.string(), en: z.string() }).strict(),

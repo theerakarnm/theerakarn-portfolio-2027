@@ -1,29 +1,91 @@
 {
   "note": "Decorative print-furniture text copied from the design export. aria-hidden, carries no facts.",
   "hero": {
-    "sheet": { "tl": "SHEET 01/09 - FEED", "tr": "PORTFOLIO", "bl": "REGISTRATION", "br": "BLK / BLU / ORG" },
+    "sheet": {
+      "tl": "SHEET 01/09 - FEED",
+      "tr": "PORTFOLIO",
+      "bl": "REGISTRATION",
+      "br": "BLK / BLU / ORG"
+    },
     "plate": "PLATE 00 - ป้อนกระดาษ / FEED",
     "gripper": "▲ GRIPPER EDGE",
-    "nowrap": ["ระบบบนคลาวด์", "5 ปี"]
+    "nowrap": [
+      "ระบบบนคลาวด์",
+      "5 ปี"
+    ]
   },
-  "about": { "before": "ก่อนหน้านี้ / BEFORE", "study": "การศึกษา / STUDY" },
+  "about": {
+    "before": "ก่อนหน้านี้ / BEFORE",
+    "study": "การศึกษา / STUDY"
+  },
   "munmuang": {
-    "sheet": { "tl": "SHEET 03/09 - PROOF", "tr": "STOCK VIOLET #7C3AED", "bl": "PLATE 01 - MUNMUANG", "br": "BLK / BLU / ORG" },
+    "sheet": {
+      "tl": "SHEET 03/09 - PROOF",
+      "tr": "STOCK VIOLET #7C3AED",
+      "bl": "PLATE 01 - MUNMUANG",
+      "br": "BLK / BLU / ORG"
+    },
     "chat": "ในแชต LINE / IN A LINE CHAT",
     "slot": "ช่องรับไฟล์ / SLOT",
-    "filesHead": ["ไฟล์ของคุณ / YOUR FILES", "หมวด / TYPE"]
+    "filesHead": [
+      "ไฟล์ของคุณ / YOUR FILES",
+      "หมวด / TYPE"
+    ]
   },
   "tenerie": {
-    "sheet": { "tl": "SHEET 04/09 - RANGE", "tr": "STOCK NIGHT #0B0B0E", "bl": "PLATE 02 - TENERIE", "br": "BLK / BLU / ORG" },
+    "sheet": {
+      "tl": "SHEET 04/09 - RANGE",
+      "tr": "STOCK NIGHT #0B0B0E",
+      "bl": "PLATE 02 - TENERIE",
+      "br": "BLK / BLU / ORG"
+    },
     "listening": "กำลังฟัง / LISTENING",
     "target": "แอปไหนก็ได้ / ANY APP - CURSOR"
   },
-  "audimed": { "productOf": "ผลิตภัณฑ์ของ / A PRODUCT OF", "plate": "PLATE 03 - PDx", "chip": "PL.03 BLU", "bars": [62, 88, 41] },
-  "services": { "headers": ["NO.", "งาน / WORK", "PLATE"] },
-  "otherWork": { "headers": ["NO.", "ชื่อ / NAME", "งาน / WHAT IT IS", "ลิงก์ / LINK"] },
+  "audimed": {
+    "productOf": "ผลิตภัณฑ์ของ / A PRODUCT OF",
+    "plate": "PLATE 03 - PDx",
+    "chip": "PL.03 BLU",
+    "bars": [
+      62,
+      88,
+      41
+    ]
+  },
+  "services": {
+    "headers": [
+      "NO.",
+      "งาน / WORK",
+      "PLATE"
+    ]
+  },
+  "otherWork": {
+    "headers": [
+      "NO.",
+      "ชื่อ / NAME",
+      "งาน / WHAT IT IS",
+      "ลิงก์ / LINK"
+    ]
+  },
   "colophon": {
-    "title": { "th": "โคโลฟอน", "en": "Colophon" },
+    "title": {
+      "th": "โคโลฟอน",
+      "en": "Colophon"
+    },
     "gripper": "▲ GRIPPER EDGE",
-    "dt": { "publisher": "ผู้จัดพิมพ์ / PUBLISHER", "typefaces": "ตัวพิมพ์ / TYPEFACES", "inks": "หมึก / INKS", "stock": "กระดาษ / STOCK" }
+    "dt": {
+      "publisher": "ผู้จัดพิมพ์ / PUBLISHER",
+      "typefaces": "ตัวพิมพ์ / TYPEFACES",
+      "inks": "หมึก / INKS",
+      "stock": "กระดาษ / STOCK"
+    }
+  },
+  "facts": {
+    "label": "Summary",
+    "name": "NAME",
+    "base": "BASE",
+    "founder": "FOUNDER",
+    "builds": "BUILDS",
+    "contact": "CONTACT"
   }
 }

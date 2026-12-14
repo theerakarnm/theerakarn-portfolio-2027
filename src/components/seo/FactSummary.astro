@@ -1,0 +1,19 @@
+---
+import { content, place, chrome } from "../../data/content";
+
+const { hero, about } = content;
+const mail = hero.cta[1];
+---
+<dl class="facts" aria-label={chrome.facts.label}>
+  <div><dt>{chrome.facts.name}</dt><dd>{hero.name.th} <span lang="en">/ {hero.name.en}</span></dd></div>
+  <div><dt>{chrome.facts.base}</dt><dd>{place}</dd></div>
+  <div><dt>{chrome.facts.founder}</dt><dd><span lang="en">{about.founded.map((f) => f.name).join(", ")}</span></dd></div>
+  <div><dt>{chrome.facts.builds}</dt><dd lang="en">{hero.sentence.en}</dd></div>
+  <div><dt>{chrome.facts.contact}</dt><dd><a href={mail.href}>{mail.label}</a></dd></div>
+</dl>
+<style>
+  .facts { margin: 0; max-width: 520px; display: grid; gap: 2px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; line-height: 1.5; }
+  .facts div { display: flex; gap: 12px; }
+  dt { flex: 0 0 72px; }
+  dd { margin: 0; }
+</style>
