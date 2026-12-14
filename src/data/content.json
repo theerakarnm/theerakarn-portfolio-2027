@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Theerakarn Maiwong - portfolio",
+    "lang": "th",
+    "note": "All copy as it appears on the page, Thai first with English echoes. Sections are in story order."
+  },
+  "hero": {
+    "label": "01 - แฟ้มผลงาน / PORTFOLIO - ประเทศไทย / THAILAND",
+    "name": { "th": "ธีรกานต์ ใหม่วงค์", "en": "Theerakarn Maiwong" },
+    "sentence": {
+      "th": "ผมสร้างเว็บแอป ระบบหลังบ้าน และระบบบนคลาวด์มามากกว่า 5 ปี",
+      "en": "I have built web apps, backends and cloud systems for more than 5 years."
+    },
+    "cta": [
+      { "label": "ติดต่องาน / CONTACT", "href": "#contact" },
+      { "label": "contact@theerakarnm.dev", "href": "mailto:contact@theerakarnm.dev" }
+    ],
+    "hook": {
+      "file": "S__48529411.jpg",
+      "fileMeta": "ส่งจาก LINE / SENT FROM LINE",
+      "status": "ยังไม่ลง / NOT LANDED",
+      "tray": ["ถาดรับ / IN TRAY", "ว่าง / EMPTY"],
+      "caption": {
+        "th": "รูปที่ส่งมาจากแชตยังไม่ถึงที่เก็บ เลื่อนลงเพื่อดูว่ามันไปลงที่ไหน",
+        "en": "A photo sent from a chat has not landed yet. Scroll to see where it goes."
+      }
+    }
+  },
+  "about": {
+    "label": "02 - เกี่ยวกับผม / ABOUT",
+    "title": { "th": "ผู้ก่อตั้ง 2 บริษัท และ 1 ทีม", "en": "Founder of two companies and a startup team" },
+    "founded": [
+      { "chip": "01 - บริษัท / COMPANY", "ink": "black", "name": "Planthia Tech", "role": { "th": "ผู้ก่อตั้งและซีอีโอ", "en": "Founder and CEO" }, "dates": { "th": "ก.ค. 2025 - ปัจจุบัน", "en": "JUL 2025 - NOW" } },
+      { "chip": "02 - ทีมสตาร์ทอัพ / STARTUP TEAM", "ink": "blue", "name": "Eukron", "role": { "th": "ผู้ก่อตั้ง", "en": "Founder" }, "dates": { "th": "ปัจจุบัน", "en": "NOW" } },
+      { "chip": "03 - บริษัท / COMPANY", "ink": "orange", "name": "SciNova", "role": { "th": "ผู้ก่อตั้ง - ผู้ผลิต Audimed", "en": "Founder. Maker of Audimed." }, "dates": { "th": "ปัจจุบัน", "en": "NOW" } }
+    ],
+    "before": [
+      { "org": "Itone (part of Accenture)", "role": "Application Development Analyst", "dates": "DEC 2022 - NOV 2024" },
+      { "org": "G Source", "role": "Part-time full-stack developer", "dates": "MAR 2023 - APR 2024" }
+    ],
+    "study": { "th": "มหาวิทยาลัยเชียงใหม่", "en": "Software Engineer, Chiang Mai University" }
+  },
+  "products": [
+    {
+      "id": "munmuang",
+      "stock": "violet",
+      "label": "03 - ผลงาน / PROOF - ลงแล้ว / LANDED",
+      "wordmark": "munmuang",
+      "subtitle": "มันม่วง - ผู้ช่วยจัดไฟล์ด้วย AI ใน LINE",
+      "body": {
+        "th": "ส่งไฟล์ รูป สลิป หรือลิงก์เข้าแชตเหมือนที่ทำอยู่ มันม่วงเก็บไว้ อ่านเนื้อหา ตั้งชื่อใหม่ และจัดหมวดให้ อยากได้คืนก็พิมพ์ถามเป็นภาษาธรรมดา",
+        "en": "An AI file assistant inside LINE. People send files, photos, slips or links as usual. It stores, reads, renames and sorts them, and they get one back by asking in plain words."
+      },
+      "url": "https://munmuang.eukron.com",
+      "demo": {
+        "steps": "01 ส่ง - 02 ลง - 03 ถาม",
+        "incoming": "S__48529411.jpg",
+        "stamp": "ลงแล้ว / LANDED",
+        "files": [
+          { "name": "ใบเสนอราคา_Q4.pdf", "type": "เอกสาร / DOC" },
+          { "name": "รูปหน้างาน_03.jpg", "type": "รูป / PHOTO" },
+          { "from": "S__48529411.jpg", "name": "สลิปโอนเงิน_2026-12-12.jpg", "type": "สลิป / SLIP" }
+        ],
+        "ask": "ขอสลิปโอนเงินวันนี้หน่อย",
+        "reply": "เจอ 1 ไฟล์ / 1 FILE FOUND - สลิปโอนเงิน_2026-12-12.jpg"
+      }
+    },
+    {
+      "id": "tenerie",
+      "stock": "night",
+      "label": "04 - แอปเนทีฟ / NATIVE APP - macOS",
+      "wordmark": "tenerie",
+      "subtitle": "พิมพ์ด้วยเสียงบน macOS แบบกดค้างแล้วพูด",
+      "body": {
+        "th": "กดปุ่มค้างไว้ พูดไทยปนอังกฤษ แล้วปล่อย ข้อความจะไปวางตรงเคอร์เซอร์ในแอปไหนก็ได้ ศัพท์โค้ดยังสะกดเหมือนเดิม",
+        "en": "Push-to-talk for macOS. Hold a key, speak Thai mixed with English, release. The transcript is pasted at the cursor in any app, and code terms stay intact."
+      },
+      "chips": ["TENERIE CLOUD", "WHISPER บนเครื่อง / ON THE MACHINE"],
+      "url": "https://tenerie.eukron.com",
+      "demo": {
+        "key": "⌥",
+        "steps": ["01 กดค้าง / HOLD", "02 พูด / SPEAK", "03 ปล่อย / RELEASE"],
+        "transcript": "แก้ bug ใน auth middleware แล้ว push ขึ้น main"
+      }
+    },
+    {
+      "id": "audimed",
+      "stock": "paper",
+      "label": "05 - ผลงาน / PRODUCT - PLATE 03 BLU",
+      "productOf": "SciNova",
+      "wordmark": "audimed",
+      "body": {
+        "th": "จัดกลุ่มเคสผู้ป่วยในหนึ่งเคส แล้วแสดงผลของการเลือกโรคหลัก (PDx) แต่ละตัวให้เห็นเทียบกัน",
+        "en": "Audimed groups an inpatient case and shows the result of each principal-diagnosis choice."
+      },
+      "url": "https://audimed.eukron.com",
+      "demo": {
+        "line": "เลือก PDx แล้วดูผลกลุ่ม",
+        "choices": ["PDx ตัวเลือก 1 / CHOICE 1", "PDx ตัวเลือก 2 / CHOICE 2", "PDx ตัวเลือก 3 / CHOICE 3"],
+        "footnote": "ผลกลุ่ม / GROUP RESULT - ภาพประกอบ ไม่มีข้อมูลผู้ป่วย / ILLUSTRATION, NO PATIENT DATA",
+        "rule": "No patient, chart number, claim amount or hospital name, ever."
+      }
+    }
+  ],
+  "services": {
+    "label": "06 - SPEC SHEET - 04 ITEMS",
+    "title": { "th": "งาน 4 แบบที่ผมรับทำ", "en": "Four kinds of work" },
+    "items": [
+      { "num": "01", "plate": "PL.01 BLK", "th": "ระบบเฉพาะงาน สร้างตามวิธีทำงานจริงของทีมคุณ", "en": "Custom systems. Web apps and backends built around how your team already works." },
+      { "num": "02", "plate": "PL.02 BLU", "th": "ใช้ LINE เป็นประตูหน้า ลูกค้าเริ่มจากแชตที่เปิดอยู่ทุกวัน", "en": "LINE as the front door. Customers start in the chat they already open every day." },
+      { "num": "03", "plate": "PL.03 ORG", "th": "แอปเนทีฟ เมื่อเบราว์เซอร์ไม่ใช่ที่ของงานนั้น", "en": "Native apps when the browser is the wrong place for the job." },
+      { "num": "04", "plate": "PL.04 BLK", "th": "ดูแลหลังขึ้นระบบ ผมยังอยู่ต่อหลังวันเปิดใช้งาน", "en": "Care after launch. I stay on after go-live for fixes and the next round." }
+    ]
+  },
+  "otherWork": {
+    "label": "07 - งานอื่นๆ / OTHER WORK - 09 ITEMS",
+    "title": { "th": "งานอื่นๆ", "en": "Other work" },
+    "items": [
+      { "num": "01", "name": "Buddy Glasses", "th": "เว็บไซต์ร้านแว่นตา 4 สาขาในกรุงเทพฯ", "url": "https://buddy-glasses.com", "linkText": "buddy-glasses.com" },
+      { "num": "02", "name": "FridayMerch", "th": "เว็บดรอปสินค้าแบบโต้ตอบได้ของ tia51 พร้อมนับถอยหลัง", "url": "https://www.fridaymerch.store", "linkText": "fridaymerch.store" },
+      { "num": "03", "name": "Cellar", "th": "โอเพนซอร์ส สำรอง Postgres ที่โฮสต์เองไปเก็บบน Cloudflare R2 ยังเป็นช่วงแรก API อาจเปลี่ยน", "url": null, "linkText": "GITHUB - OPEN SOURCE", "todo": "GitHub owner was masked in the brief; add the real repo URL." },
+      { "num": "04", "name": "thaiwrap", "th": "โอเพนซอร์ส ตัดบรรทัดภาษาไทยตามขอบคำ ไม่ให้สระหรือวรรณยุกต์ขึ้นต้นบรรทัด แกน Rust สำหรับ Node และ Bun รุ่น v0.x", "url": "https://thaiwrap.eukron.com", "linkText": "thaiwrap.eukron.com" },
+      { "num": "05", "name": "Cairn", "th": "บอร์ดอ่านอย่างเดียวที่รวมทุกโปรเจกต์ไว้ที่เดียว เจ้าของอ่าน เอเจนต์เขียน", "url": null, "linkText": "GITHUB", "todo": "GitHub owner was masked in the brief; add the real repo URL." },
+      { "num": "06", "name": "JotList", "th": "เว็บแอปจดงานภาษาไทย ทำเป็นเดโมสาธารณะ", "url": "https://jotlist.eukron.com", "linkText": "jotlist.eukron.com" },
+      { "num": "07", "name": "EasyPrint", "th": "ระบบรับซ่อมและเคลมเครื่องพิมพ์ ลูกค้าเช็กสถานะงานใน LINE", "url": "https://easyprinterthailand.com", "linkText": "easyprinterthailand.com" },
+      { "num": "08", "name": "Gooroo", "th": "ระบบรับจำนำและผ่อนชำระ ลูกค้าอ่านสัญญาใน LINE", "url": null, "linkText": "ไม่มีลิงก์สาธารณะ / NO PUBLIC URL" },
+      { "num": "09", "name": "YNW", "th": "แอปแชตที่มีผู้ช่วย AI ในตัว", "url": null, "linkText": "กำลังพัฒนา / IN PROGRESS" }
+    ]
+  },
+  "trust": {
+    "label": "08 - ตัวนับแท่นพิมพ์ / PRESS COUNTER",
+    "title": { "th": "ความไว้วางใจจากลูกค้า", "en": "Client track record" },
+    "counters": [
+      { "label": "ลูกค้าบุคคล / INDIVIDUAL CLIENTS", "value": "10+", "th": "ลูกค้ารายบุคคลมากกว่า 10 ราย", "en": "More than 10 individual clients." },
+      { "label": "องค์กร / ORGANIZATIONS", "value": "5", "th": "องค์กรที่ทำงานด้วย 5 แห่ง", "en": "5 organizations." },
+      { "label": "คะแนนบน FASTWORK / FASTWORK RATING", "value": "4.8", "outOf": 5, "th": "คะแนนรีวิวบน Fastwork 4.8 จาก 5", "en": "Rated 4.8 out of 5 on Fastwork.", "proof": { "label": "ดูโปรไฟล์ / VIEW PROFILE", "url": "https://fastwork.co/user/theerakarnm" } }
+    ]
+  },
+  "colophon": {
+    "publisher": "Theerakarn Maiwong (ธีรกานต์ ใหม่วงค์)",
+    "typefaces": ["Bricolage Grotesque", "Noto Sans Thai", "IBM Plex Mono"],
+    "inks": [
+      { "name": "BLACK", "hex": "#1A1A1A" },
+      { "name": "BLUE", "hex": "#0078BF" },
+      { "name": "ORANGE", "hex": "#FF6C2F" }
+    ],
+    "stock": ["PAPER #F2EDE1", "VIOLET #7C3AED", "NIGHT #0B0B0E"],
+    "note": { "th": "พิมพ์ด้วย 3 สี", "en": "Printed in three inks." },
+    "perforation": "ฉีกตามรอย / TEAR HERE"
+  },
+  "contact": {
+    "id": "contact",
+    "title": { "th": "ติดต่อ", "en": "Contact" },
+    "links": [
+      { "label": "contact@theerakarnm.dev", "href": "mailto:contact@theerakarnm.dev" },
+      { "label": "github.com/theerakarnm", "href": "https://github.com/theerakarnm" },
+      { "label": "linkedin.com/in/theerakarnm", "href": "https://www.linkedin.com/in/theerakarnm" },
+      { "label": "fastwork.co/user/theerakarnm", "href": "https://fastwork.co/user/theerakarnm" }
+    ]
+  }
+}
