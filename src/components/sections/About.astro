@@ -7,7 +7,7 @@ import { splitNowrap } from "../../lib/nowrap";
 
 const { about } = content;
 const INK = { black: "var(--ink-black)", blue: "var(--ink-blue)", orange: "var(--ink-orange)" } as const;
-// Keep the month and year together: "ก.ค. 2025" must not break across lines.
+// Keep the month and year together so a date never breaks across lines.
 const dateTh = (t: string) => splitNowrap(t, [t.split(" - ")[0]]);
 // "Itone (part of Accenture)": the parenthetical is set in regular weight.
 const orgParts = (o: string) => {
