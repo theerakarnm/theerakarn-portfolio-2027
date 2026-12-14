@@ -1,0 +1,17 @@
+---
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/page.css";
+import Head from "../components/seo/Head.astro";
+---
+<html lang="th">
+  <head>
+    <Head />
+  </head>
+  <body>
+    <main data-folio><slot /></main>
+    <script>
+      import "../scripts/folio-motion.ts";
+    </script>
+  </body>
+</html>
