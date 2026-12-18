@@ -1,0 +1,12 @@
+---
+interface Props { href: string; color?: string; hover?: string; underline?: string; size?: string; arrow?: boolean; external?: boolean; mono?: boolean }
+const { href, color = "var(--ink-black)", hover = "var(--ink-blue)", underline, size = "clamp(20px,2.4vw,40px)", arrow = true, external = true, mono = false } = Astro.props;
+---
+<a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} class:list={["ink", { mono }]} style={`--c:${color};--h:${hover};--sz:${size};${underline ? `text-decoration-color:${underline};` : ""}`}>
+  <slot />{arrow && <svg width="0.75em" height="0.75em" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L13 3 M5 3 H13 V11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>}
+</a>
+<style>
+  .ink { display: inline-flex; align-items: center; gap: 0.3em; color: var(--c); font-family: var(--font-display); font-weight: 700; font-size: var(--sz); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .ink:hover { color: var(--h); }
+  .mono { font-family: var(--font-mono); font-weight: 400; text-decoration-thickness: auto; text-underline-offset: 0.2em; }
+</style>

@@ -1,0 +1,17 @@
+---
+// motion (parent wrapper carries data-m="exit-tear"): the torn sheet must stay the 3rd child of the root; the stub is the first div[aria-hidden].
+interface Props { stub: string }
+const { stub } = Astro.props;
+---
+<div class="tear">
+  <div class="stub" aria-hidden="true"><span>{stub}</span></div>
+  <div class="perf" aria-hidden="true"></div>
+  <div class="sheet"><slot /></div>
+</div>
+<style>
+  .tear { display: flex; min-width: 0; }
+  .stub { flex: 0 0 auto; width: 54px; border: 1.5px solid var(--ink-black); border-right: 0; display: grid; place-items: center; }
+  .stub span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; }
+  .perf { flex: 0 0 auto; width: 0; border-left: 2px dashed var(--ink-black); }
+  .sheet { flex: 1 1 auto; min-width: 0; box-sizing: border-box; border: 1.5px solid var(--ink-black); border-left: 0; background: var(--paper); padding: clamp(20px, 3vw, 44px); display: grid; gap: clamp(18px, 3vh, 32px); transform-origin: 0 0; }
+</style>

@@ -1,0 +1,20 @@
+---
+import SectionHead from "./SectionHead.astro";
+import SpecTable from "../eukron/SpecTable.astro";
+import SpecRow from "../eukron/SpecRow.astro";
+import { content, chrome } from "../../data/content";
+
+const { services } = content;
+---
+<section aria-labelledby="h-spec">
+  <div class="wrap">
+    <SectionHead id="h-spec" title={services.title} label={services.label} />
+    <SpecTable headers={chrome.services.headers}>
+      {services.items.map((i) => <SpecRow num={i.num} th={i.th} en={i.en} plate={i.plate} />)}
+    </SpecTable>
+  </div>
+</section>
+<style>
+  section { padding: 120px 6vw 112px; border-top: 2px solid var(--ink-black); }
+  .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+</style>

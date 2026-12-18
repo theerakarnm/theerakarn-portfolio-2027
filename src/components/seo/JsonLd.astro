@@ -1,0 +1,5 @@
+---
+import { buildGraph } from "../../lib/jsonld";
+const json = JSON.stringify(buildGraph()).replace(/</g, "\\u003c");
+---
+<script type="application/ld+json" set:html={json} />

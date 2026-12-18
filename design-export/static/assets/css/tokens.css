@@ -1,0 +1,22 @@
+/* Eukron print tokens used by the portfolio. Three inks on paper stock. */
+:root{
+  /* stock */
+  --paper:#f2ede1;
+  --stock-violet:#7c3aed;   /* MunMuang scene */
+  --stock-night:#0b0b0e;    /* Tenerie scene */
+  /* inks */
+  --ink-black:#1a1a1a;
+  --ink-blue:#0078bf;
+  --ink-orange:#ff6c2f;
+  --ink-green:#003223;
+  /* type */
+  --font-display:'Bricolage Grotesque','Noto Sans Thai',sans-serif;
+  --font-thai:'Noto Sans Thai','Bricolage Grotesque',sans-serif;
+  --font-mono:'IBM Plex Mono','Noto Sans Thai',monospace;
+  --font-body:'Noto Sans Thai','Bricolage Grotesque',sans-serif;
+  /* rules */
+  --rule-heavy:2px;
+  --rule:1.5px;
+  --gutter:6vw;
+  --max-width:1320px;
+}

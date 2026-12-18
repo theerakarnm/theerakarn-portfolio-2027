@@ -1,0 +1,9 @@
+---
+interface Props { pressed?: boolean; color?: string; size?: string; label?: string }
+const { pressed = false, color = "var(--paper)", size = "clamp(62px,6vw,92px)", label = "⌥" } = Astro.props;
+---
+<div class:list={["key", { pressed }]} aria-hidden="true" style={`--sz:${size};--c:${color}`}>{label}</div>
+<style>
+  .key { width: var(--sz); height: var(--sz); box-sizing: border-box; border: 2px solid var(--c); border-bottom-width: 8px; color: var(--c); display: grid; place-items: center; font-family: var(--font-mono); font-size: clamp(24px, 2.4vw, 38px); }
+  .pressed { border-bottom-width: 2px; transform: translateY(6px); }
+</style>

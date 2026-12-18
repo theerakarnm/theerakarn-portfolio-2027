@@ -1,0 +1,16 @@
+/* Page rules: links, pinned scenes (only while motion runs), helpers. */
+body { background: var(--paper); }
+a { color: var(--ink-black); }
+a:hover { color: var(--ink-blue); }
+a:focus-visible { outline: 2px solid #ff6c2f; outline-offset: 4px; }
+::selection { background: var(--ink-orange); color: var(--ink-black); }
+
+main { background: var(--paper); color: var(--ink-black); font-family: var(--font-body); overflow-x: clip; }
+section { position: relative; }
+
+@media (min-width: 760px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  :root[data-folio-motion="pin"] .pin-track { height: 260vh; }
+  :root[data-folio-motion="pin"] .pin-stage { position: sticky; top: 0; height: 100vh; padding-top: 64px !important; padding-bottom: 48px !important; }
+}
+.nw { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

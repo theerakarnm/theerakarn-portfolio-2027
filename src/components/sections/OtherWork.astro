@@ -1,0 +1,46 @@
+---
+import SectionHead from "./SectionHead.astro";
+import InkLink from "../eukron/InkLink.astro";
+import { content, chrome } from "../../data/content";
+
+const { otherWork } = content;
+const h = chrome.otherWork.headers;
+---
+<section aria-labelledby="h-index">
+  <div class="wrap">
+    <SectionHead id="h-index" title={otherWork.title} label={otherWork.label} />
+    <div class="tbl">
+      <div class="head" aria-hidden="true"><span class="c1">{h[0]}</span><span class="c2">{h[1]}</span><span class="c3">{h[2]}</span><span class="c4">{h[3]}</span></div>
+      <ol>
+        {otherWork.items.map((i) => (
+          <li>
+            <span class="c1 num">{i.num}</span>
+            <span class="c2 name" lang="en">{i.name}</span>
+            <span class="c3 what">{i.th}</span>
+            <span class="c4">
+              {i.url
+                ? <InkLink href={i.url} mono size="13px" underline="var(--ink-blue)">{i.linkText}</InkLink>
+                : <span class="nolink">{i.linkText}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 112px 6vw; border-top: 2px solid var(--ink-black); }
+  .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  .tbl { border-top: 2px solid var(--ink-black); }
+  .head { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 10px 0; border-bottom: 1.5px solid var(--ink-black); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1.5px solid var(--ink-black); }
+  .c1 { flex: 0 0 40px; }
+  .c2 { flex: 0 0 200px; }
+  .c3 { flex: 1 1 320px; }
+  .c4 { flex: 0 1 250px; }
+  .num { font-family: var(--font-mono); font-size: 12px; }
+  .name { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.1; }
+  .what { font-size: 16px; line-height: 1.5; }
+  .nolink { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+</style>

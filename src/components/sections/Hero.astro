@@ -1,0 +1,94 @@
+---
+import SheetFrame from "../eukron/SheetFrame.astro";
+import RegMark from "../eukron/RegMark.astro";
+import MonoLabel from "../eukron/MonoLabel.astro";
+import MisregText from "../eukron/MisregText.astro";
+import InkLink from "../eukron/InkLink.astro";
+import Halftone from "../eukron/Halftone.astro";
+import FactSummary from "../seo/FactSummary.astro";
+import PlateChip from "../eukron/PlateChip.astro";
+import { content, chrome } from "../../data/content";
+import { splitNowrap } from "../../lib/nowrap";
+
+const { hero } = content;
+const words = hero.name.th.split(" ");
+const sentence = splitNowrap(hero.sentence.th, chrome.hero.nowrap);
+const [contactLink, mailLink] = hero.cta;
+---
+<section data-m="hero" aria-labelledby="who">
+  <SheetFrame {...chrome.hero.sheet} />
+  <div class="rm" style="top:52px;left:2.2vw"><RegMark size={36} /></div>
+  <div class="rm" style="top:52px;right:2.2vw"><RegMark size={36} /></div>
+  <div class="rm" style="bottom:52px;left:2.2vw"><RegMark size={36} /></div>
+  <div class="rm" style="bottom:52px;right:2.2vw"><RegMark size={36} /></div>
+  <div class="grid">
+    <div class="copy">
+      <div data-m="kin-label"><MonoLabel size={12}>{hero.label}</MonoLabel></div>
+      <h1 id="who">{words.map((w, i) => <><span data-m="kin-word" class="word">{w}</span>{i < words.length - 1 && " "}</>)}</h1>
+      <div data-m="kin-en" class="en"><MisregText offset={3} lang="en">{hero.name.en}</MisregText></div>
+      <p data-m="kin-copy" class="sent">
+        <span class="th">{sentence.map((s) => (s.nw ? <span class="nw">{s.text}</span> : s.text))}</span>
+        <span class="en2" lang="en">{hero.sentence.en}</span>
+      </p>
+      <div data-m="kin-cta" class="cta">
+        <div><InkLink href={contactLink.href} mono external={false} arrow={false} size="13px">{contactLink.label}</InkLink></div>
+        <div><InkLink href={mailLink.href} mono external={false} size="13px" underline="var(--ink-blue)">{mailLink.label}</InkLink></div>
+      </div>
+      <FactSummary />
+    </div>
+    <div class="hook">
+      <div class="meta">
+        <span>{chrome.hero.plate}</span>
+        <PlateChip ink="var(--ink-orange)" filled={false}>{hero.hook.status}</PlateChip>
+      </div>
+      <div class="feed">
+        <div data-m="hook-in" class="in">
+          <div data-m="hook-file" class="file">
+            <Halftone width={70} height={70} dot={2.2} pitch={6} blend={false} />
+            <div class="fn">
+              <span class="name">{hero.hook.file}</span>
+              <span class="fm">{hero.hook.fileMeta}</span>
+            </div>
+          </div>
+        </div>
+        <div class="line"></div>
+        <div class="dots"></div>
+        <span class="grip" aria-hidden="true">{chrome.hero.gripper}</span>
+      </div>
+      <div class="tray"><span>{hero.hook.tray[0]}</span><span>{hero.hook.tray[1]}</span></div>
+      <p class="cap">
+        <span class="th">{hero.hook.caption.th}</span>
+        <span class="en2" lang="en">{hero.hook.caption.en}</span>
+      </p>
+    </div>
+  </div>
+</section>
+<style>
+  section { min-height: min(100vh, 940px); box-sizing: border-box; padding: 96px 6vw; display: flex; flex-direction: column; justify-content: center; }
+  .rm { position: absolute; }
+  .grid { position: relative; display: flex; flex-wrap: wrap; gap: 56px 6vw; align-items: center; max-width: 1320px; width: 100%; margin: 0 auto; }
+  .copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  h1 { margin: 0; font-family: "Noto Sans Thai", sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 104px); line-height: 1.2; letter-spacing: -0.01em; }
+  .word { display: inline-block; }
+  .en { font-size: clamp(34px, 5vw, 88px); }
+  .sent { margin: 8px 0 0; max-width: 34em; display: flex; flex-direction: column; gap: 8px; }
+  .sent .th { font-size: clamp(17px, 1.6vw, 24px); font-weight: 500; line-height: 1.5; }
+  .en2 { font-family: var(--font-mono); font-size: 14px; line-height: 1.55; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 6px; }
+  .hook { flex: 1 1 380px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  .feed { position: relative; height: 132px; border: 1.5px solid var(--ink-black); border-bottom: 0; }
+  .in { position: absolute; top: 24px; left: 24px; right: 24px; transform: rotate(-2deg); }
+  .file { height: 104px; box-sizing: border-box; border: 1.5px solid var(--ink-black); background: var(--paper); padding: 14px 16px; display: flex; gap: 16px; align-items: flex-start; clip-path: inset(0 0 46px 0); }
+  .fn { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .name { font-family: var(--font-mono); font-weight: 600; font-size: 16px; line-height: 1.4; }
+  .fm { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  .line { position: absolute; top: 82px; left: 0; right: 0; border-top: 2px solid var(--ink-black); }
+  .dots { position: absolute; top: 84px; left: 0; right: 0; height: 48px; background-color: var(--paper); background-image: radial-gradient(circle, var(--ink-black) 0 1.4px, transparent 1.8px); background-size: 6px 6px; }
+  .grip { position: absolute; top: 90px; right: 10px; background: var(--paper); padding: 2px 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; }
+  .tray { border: 2px dashed var(--ink-black); padding: 22px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+  .cap { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .cap .th { font-size: 15px; line-height: 1.5; }
+  .cap .en2 { font-size: 12px; line-height: 1.5; }
+  @media (max-width: 759px) { .rm { display: none; } }
+</style>

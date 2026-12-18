@@ -1,0 +1,57 @@
+---
+import TearCard from "../eukron/TearCard.astro";
+import ColorBar from "../eukron/ColorBar.astro";
+import InkLink from "../eukron/InkLink.astro";
+import PlateChip from "../eukron/PlateChip.astro";
+import Bilingual from "../eukron/Bilingual.astro";
+import { content, chrome } from "../../data/content";
+
+const { colophon: col, contact } = content;
+const c = chrome.colophon;
+const INK_COLOR: Record<string, string> = { BLACK: "var(--ink-black)", BLUE: "var(--ink-blue)", ORANGE: "var(--ink-orange)" };
+---
+<section data-m="exit" aria-labelledby="h-colo">
+  <p class="grip" aria-hidden="true">{c.gripper}</p>
+  <div data-m="exit-sheet" class="sheet">
+    <div class="left">
+      <h2 id="h-colo"><Bilingual th={c.title.th} en={c.title.en} size="title" /></h2>
+      <dl>
+        <div><dt>{c.dt.publisher}</dt><dd>{col.publisher}</dd></div>
+        <div><dt>{c.dt.typefaces}</dt><dd>{col.typefaces.join(", ")}</dd></div>
+        <div><dt>{c.dt.inks}</dt><dd class="inks">{col.inks.map((i) => <PlateChip ink={INK_COLOR[i.name]}>{i.name} {i.hex}</PlateChip>)}</dd></div>
+        <div><dt>{c.dt.stock}</dt><dd class="stock">{col.stock.join(" - ")}</dd></div>
+      </dl>
+      <p class="note"><span class="th">{col.note.th}</span><span class="en" lang="en">{col.note.en}</span></p>
+      <ColorBar />
+    </div>
+    <div id="contact" data-m="exit-tear" class="contact">
+      <TearCard stub={col.perforation}>
+        <h3><Bilingual th={contact.title.th} en={contact.title.en} size="title" /></h3>
+        <div class="links">
+          {contact.links.map((l) => {
+            const mail = l.href.startsWith("mailto:");
+            return <InkLink href={l.href} size="clamp(18px,1.9vw,30px)" external={!mail} underline={mail ? "var(--ink-blue)" : undefined}>{l.label}</InkLink>;
+          })}
+        </div>
+      </TearCard>
+    </div>
+  </div>
+</section>
+<style>
+  section { overflow: hidden; padding: 72px 6vw 120px; border-top: 2px solid var(--ink-black); }
+  .grip { margin: 0 0 56px; text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; }
+  .sheet { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 5vw; align-items: flex-start; }
+  .left { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+  h2, h3 { margin: 0; font-weight: inherit; }
+  dl { margin: 0; border-top: 2px solid var(--ink-black); font-size: 16px; }
+  dl > div { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-bottom: 1.5px solid var(--ink-black); }
+  dt { flex: 0 0 180px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+  dd { margin: 0; flex: 1 1 220px; }
+  .inks { display: flex; flex-direction: column; gap: 8px; }
+  .stock { font-family: var(--font-mono); font-size: 13px; }
+  .note { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .note .th { font-weight: 700; font-size: 22px; }
+  .note .en { font-family: var(--font-mono); font-size: 13px; }
+  .contact { flex: 1 1 440px; min-width: 0; scroll-margin-top: 24px; }
+  .links { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+</style>

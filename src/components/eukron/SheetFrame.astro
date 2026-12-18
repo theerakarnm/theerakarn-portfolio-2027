@@ -1,0 +1,31 @@
+---
+interface Props { tl: string; tr: string; bl: string; br: string; color?: string; swatches?: boolean }
+const { tl, tr, bl, br, color = "var(--ink-black)", swatches = true } = Astro.props;
+---
+<div class="sheet" aria-hidden="true" style={`color:${color}`}>
+  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  <div class="t" style="top:16px;left:40px">{tl}</div>
+  <div class="t" style="top:16px;right:40px">{tr}</div>
+  <div class="t" style="bottom:16px;left:40px">{bl}</div>
+  <div class="t" style="bottom:16px;right:40px">{br}</div>
+  {swatches && (
+    <div class="sw">
+      <b style="background:var(--ink-black)"></b><b style="background:var(--ink-blue)"></b>
+      <b style="background:var(--ink-orange)"></b><b style="background:var(--ink-green)"></b>
+      <b class="dots"></b><b class="ring"></b>
+    </div>
+  )}
+</div>
+<style>
+  .sheet { position: absolute; inset: 0; z-index: 50; pointer-events: none; transition: color 240ms; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .c { position: absolute; width: 16px; height: 16px; }
+  .tl { top: 12px; left: 12px; border-top: 1.5px solid; border-left: 1.5px solid; }
+  .tr { top: 12px; right: 12px; border-top: 1.5px solid; border-right: 1.5px solid; }
+  .bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+  .br { bottom: 12px; right: 12px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+  .t { position: absolute; }
+  .sw { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 3px; }
+  .sw b { display: block; width: 10px; height: 10px; }
+  .dots { background-color: var(--paper); background-image: radial-gradient(circle, var(--ink-blue) 0 1.3px, transparent 1.6px); background-size: 4px 4px; }
+  .ring { border: 1px solid currentColor; box-sizing: border-box; }
+</style>

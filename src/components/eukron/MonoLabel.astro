@@ -1,0 +1,9 @@
+---
+interface Props { size?: number | string; tracking?: string; color?: string; align?: string; as?: string; class?: string }
+const { size = 12, tracking = "0.08em", color, align, as: Tag = "div", class: cls } = Astro.props;
+const px = typeof size === "number" ? `${size}px` : size;
+---
+<Tag class:list={["mono", cls]} style={`--sz:${px};--tr:${tracking};${color ? `color:${color};` : ""}${align ? `text-align:${align};` : ""}`}><slot /></Tag>
+<style>
+  .mono { font-family: var(--font-mono); font-size: var(--sz); letter-spacing: var(--tr); line-height: 1.4; text-transform: uppercase; }
+</style>
